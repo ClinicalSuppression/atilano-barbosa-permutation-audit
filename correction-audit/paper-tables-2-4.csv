@@ -1,0 +1,50 @@
+modality,family_n,measure,mean_aa,sd_aa,mean_w,sd_w,raw_p_printed,adj_p_printed
+Volume,51,Subcortical gray matter,0.04055,0.005034,0.03834,0.002698,2e-16,0.0000
+Volume,51,Cortical white matter L,0.1456,0.01530,0.1400,0.01035,0.0004,0.0148
+Volume,51,Cortical white matter R,0.148,0.01591,0.142,0.01041,2e-16,0.0000
+Volume,51,Total cortical white matter,0.2936,0.03118,0.2820,0.02072,2e-16,0.0000
+Volume,51,Thalamus proper L,0.005662,0.0007313,0.005314,0.0004950,2e-16,0.0000
+Volume,51,Caudate L,0.002561,0.0003973,0.002389,0.0002699,2e-16,0.0000
+Volume,51,Choroid plexus L,0.0007718,0.0001564,0.0006879,0.0001265,2e-16,0.0000
+Volume,51,Cerebellum white matter R,0.010071,0.001618,0.009315,0.001034,2e-16,0.0000
+Volume,51,Caudate R,0.002643,0.0003947,0.002467,0.0002746,2e-16,0.0000
+Volume,51,Pallidum R,0.001005,0.0001865,0.000927,0.0001037,2e-16,0.0000
+Volume,51,Ventral diencephalon R,0.002813,0.0003966,0.002673,0.0002312,2e-16,0.0000
+Volume,51,Choroid plexus R,0.0008843,0.0002290,0.0007852,0.0001559,2e-16,0.0000
+Volume,51,Optic chiasm,0.0001660,3.156e-05,0.0001423,2.936e-05,2e-16,0.0000
+Volume,51,Posterior corpus callosum,0.0006727,1.129e-04,0.0005998,9.114e-05,2e-16,0.0000
+Volume,51,Anterior corpus callosum,0.0006323,9.232e-05,0.0005577,8.614e-05,2e-16,0.0000
+Thickness,68,Banks of superior temporal sulcus R,2.744,0.1603,2.810,0.1342,2e-16,0.0000
+Thickness,68,Cuneus cortex L,2.040,0.1011,2.099,0.1214,2e-16,0.0000
+Thickness,68,Cuneus cortex R,2.042,0.1147,2.099,0.1105,2e-16,0.0000
+Thickness,68,Entorhinal cortex R,3.313,0.2290,3.445,0.2412,2e-16,0.0000
+Thickness,68,Fusiform gyrus L,2.850,0.09736,2.889,0.12094,2e-16,0.0000
+Thickness,68,Inferior parietal cortex R,2.618,0.09668,2.657,0.10264,2e-16,0.0000
+Thickness,68,Lateral occipital cortex L,2.234,0.1040,2.312,0.1099,2e-16,0.0000
+Thickness,68,Lateral occipital cortex R,2.273,0.1102,2.366,0.1036,2e-16,0.0000
+Thickness,68,Lingual gyrus L,2.125,0.09406,2.189,0.11238,2e-16,0.0000
+Thickness,68,Lingual gyrus R,2.132,0.1075,2.208,0.1101,2e-16,0.0000
+Thickness,68,Middle temporal gyrus R,3.013,0.1111,3.074,0.1211,2e-16,0.0000
+Thickness,68,Pericalcarine cortex L,1.978,0.1141,2.020,0.1170,2e-16,0.0000
+Thickness,68,Postcentral gyrus L,2.176,0.09014,2.230,0.10179,2e-16,0.0000
+Thickness,68,Postcentral gyrus R,2.204,0.10093,2.248,0.09787,2e-16,0.0000
+Thickness,68,Rostral anterior cingulate cortex R,3.056,0.1737,2.996,0.1853,0.0006,0.0312
+Thickness,68,Supramarginal gyrus R,2.668,0.1017,2.715,0.1152,2e-16,0.0000
+Thickness,68,Transverse temporal cortex R,2.653,0.1645,2.765,0.1709,2e-16,0.0000
+Area,68,Caudal middle frontal gyrus R,2031.68,430.703,2289.21,412.912,2e-16,0.0000
+Area,68,Entorhinal cortex L,392.036,79.9331,442.269,89.4814,2e-16,0.0000
+Area,68,Frontal pole R,255.232,41.2782,286.684,46.4144,2e-16,0.0000
+Area,68,Fusiform gyrus R,3091.07,409.400,3385.21,485.103,0.0004,0.0208
+Area,68,Inferior temporal gyrus L,3151.93,459.970,3535.21,514.899,2e-16,0.0000
+Area,68,Lateral occipital cortex L,4432.77,606.078,4869.55,621.979,2e-16,0.0000
+Area,68,Lateral occipital cortex R,4281.59,629.353,4734.67,607.326,2e-16,0.0000
+Area,68,Lateral orbitofrontal cortex L,2511.55,288.722,2733.41,318.287,2e-16,0.0000
+Area,68,Lingual gyrus L,2863.04,396.938,3190.75,415.092,2e-16,0.0000
+Area,68,Parsopercularis L,1589.21,246.493,1777.46,293.377,2e-16,0.0000
+Area,68,Parsopercularis R,1292.12,226.984,1498.99,265.773,2e-16,0.0000
+Area,68,Parsorbitalis R,745.054,95.406,822.463,106.355,2e-16,0.0000
+Area,68,Precuneus cortex R,3770.21,527.036,4201.71,609.588,2e-16,0.0000
+Area,68,Superior frontal gyrus L,6931.23,868.670,7610.22,962.951,2e-16,0.0000
+Area,68,Superior frontal gyrus R,6849.00,828.756,7445.82,928.692,2e-16,0.0000
+Area,68,Superior parietal cortex L,5080.77,565.338,5680.33,731.003,2e-16,0.0000
+Area,68,Superior parietal cortex R,5100.62,558.739,5704.45,699.319,2e-16,0.0000
