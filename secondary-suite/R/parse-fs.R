@@ -1,0 +1,173 @@
+# FreeSurfer .stats parsing for the S5 real-data arm.
+# Written against the FreeSurfer 6/7 aseg.stats and aparc.stats formats:
+#  - "# Measure <Token>, ..., <value>, <unit>" header lines (aseg has an
+#    extra abbreviation field; in both formats the value is the field just
+#    before the unit).
+#  - aseg body rows: Index SegId NVoxels Volume_mm3 StructName norms...
+#  - aparc body rows: StructName NumVert SurfArea GrayVol ThickAvg ...
+
+# Parse the "# Measure" header lines of a stats file into a named numeric
+# vector (token -> value). Returns empty named numeric if file unreadable.
+fs_header_measures <- function(path) {
+  lines <- tryCatch(readLines(path, warn = FALSE), error = function(e) character(0))
+  out <- numeric(0)
+  for (ln in lines) {
+    if (!grepl("^# Measure ", ln)) next
+    body <- sub("^# Measure ", "", ln)
+    f <- trimws(strsplit(body, ",", fixed = TRUE)[[1]])
+    if (length(f) < 3) next
+    val <- suppressWarnings(as.numeric(f[length(f) - 1]))
+    if (is.na(val)) next
+    out[f[1]] <- val
+  }
+  out
+}
+
+# Parse aseg body rows into data.frame(name, volume).
+fs_aseg_rows <- function(path) {
+  lines <- tryCatch(readLines(path, warn = FALSE), error = function(e) character(0))
+  rows <- list()
+  for (ln in lines) {
+    if (grepl("^#", ln) || !nzchar(trimws(ln))) next
+    f <- strsplit(trimws(ln), "\\s+")[[1]]
+    if (length(f) < 5) next
+    vol <- suppressWarnings(as.numeric(f[4]))
+    if (is.na(vol) || grepl("^[0-9.]+$", f[5])) next
+    rows[[length(rows) + 1]] <- data.frame(name = f[5], volume = vol,
+                                           stringsAsFactors = FALSE)
+  }
+  if (length(rows) == 0) return(data.frame(name = character(0),
+                                           volume = numeric(0)))
+  do.call(rbind, rows)
+}
+
+# Parse aparc body rows into data.frame(name, surf_area, thick_avg).
+fs_aparc_rows <- function(path) {
+  lines <- tryCatch(readLines(path, warn = FALSE), error = function(e) character(0))
+  rows <- list()
+  for (ln in lines) {
+    if (grepl("^#", ln) || !nzchar(trimws(ln))) next
+    f <- strsplit(trimws(ln), "\\s+")[[1]]
+    if (length(f) < 5) next
+    sa <- suppressWarnings(as.numeric(f[3]))
+    ta <- suppressWarnings(as.numeric(f[5]))
+    if (is.na(sa) || is.na(ta)) next
+    rows[[length(rows) + 1]] <- data.frame(name = f[1], surf_area = sa,
+                                           thick_avg = ta,
+                                           stringsAsFactors = FALSE)
+  }
+  if (length(rows) == 0) return(data.frame(name = character(0),
+                                           surf_area = numeric(0),
+                                           thick_avg = numeric(0)))
+  do.call(rbind, rows)
+}
+
+pick_measure <- function(measures, candidates) {
+  for (cand in candidates) if (cand %in% names(measures)) return(unname(measures[cand]))
+  NA_real_
+}
+
+pick_struct <- function(rows, candidates) {
+  for (cand in candidates) {
+    i <- which(rows$name == cand)
+    if (length(i) > 0) return(rows$volume[i[1]])
+  }
+  NA_real_
+}
+
+# Case-insensitive variant: real HCP aseg.stats spells the choroid plexus
+# row "Left-choroid-plexus" (lowercase c/p), not "Left-Choroid-Plexus".
+pick_struct_ci <- function(rows, candidates) {
+  lowered <- tolower(rows$name)
+  for (cand in candidates) {
+    i <- which(lowered == tolower(cand))
+    if (length(i) > 0) return(rows$volume[i[1]])
+  }
+  NA_real_
+}
+
+SUBCORT_STRUCTS <- c("Thalamus", "Caudate", "Putamen", "Pallidum",
+                     "Hippocampus", "Amygdala", "Accumbens-area", "VentralDC")
+subcort_sum <- function(rows) {
+  tot <- 0; found <- FALSE
+  for (side in c("Left-", "Right-")) for (s in SUBCORT_STRUCTS) {
+    v <- pick_struct(rows, c(paste0(side, s),
+                             paste0(side, s, "-Proper")))
+    if (!is.na(v)) { tot <- tot + v; found <- TRUE }
+  }
+  if (found) tot else NA_real_
+}
+
+# Assemble the 8 registered S5 measures for one subject's stats directory.
+# Returns a named numeric vector; NA for anything that cannot be assembled.
+fs_subject_measures <- function(stats_dir) {
+  res <- c(subcort_gm_icv = NA_real_, cort_wm_icv = NA_real_,
+           thalamus_l_icv = NA_real_, caudate_l_icv = NA_real_,
+           caudate_r_icv = NA_real_, choroid_l_icv = NA_real_,
+           mean_thickness = NA_real_, total_area = NA_real_)
+  aseg <- file.path(stats_dir, "aseg.stats")
+  if (file.exists(aseg)) {
+    hm <- fs_header_measures(aseg)
+    rows <- fs_aseg_rows(aseg)
+    icv <- pick_measure(hm, "EstimatedTotalIntraCranialVol")
+    if (!is.na(icv) && icv > 0) {
+      sg <- pick_measure(hm, c("SubCortGrayVol", "SubCortGray"))
+      if (is.na(sg)) sg <- subcort_sum(rows)
+      # Real HCP aseg.stats uses the CorticalWhiteMatter* spellings (the
+      # header key is the first "# Measure" field: "CorticalWhiteMatter");
+      # older/synthetic files use CerebralWhiteMatterVol. Accept all.
+      wm <- pick_measure(hm, c("CerebralWhiteMatterVol", "CorticalWhiteMatterVol",
+                               "CorticalWhiteMatter"))
+      if (is.na(wm)) {
+        l <- pick_measure(hm, c("lhCerebralWhiteMatterVol", "lhCorticalWhiteMatterVol",
+                                "lhCorticalWhiteMatter"))
+        r <- pick_measure(hm, c("rhCerebralWhiteMatterVol", "rhCorticalWhiteMatterVol",
+                                "rhCorticalWhiteMatter"))
+        if (!is.na(l) && !is.na(r)) wm <- l + r
+      }
+      res["subcort_gm_icv"] <- sg / icv
+      res["cort_wm_icv"] <- wm / icv
+      res["thalamus_l_icv"] <- pick_struct(rows, c("Left-Thalamus", "Left-Thalamus-Proper")) / icv
+      res["caudate_l_icv"] <- pick_struct(rows, "Left-Caudate") / icv
+      res["caudate_r_icv"] <- pick_struct(rows, "Right-Caudate") / icv
+      res["choroid_l_icv"] <- pick_struct_ci(rows, "Left-Choroid-Plexus") / icv
+    }
+  }
+  th <- numeric(0); ar <- numeric(0)
+  for (hemi in c("lh", "rh")) {
+    f <- file.path(stats_dir, sprintf("%s.aparc.stats", hemi))
+    if (!file.exists(f)) {
+      alt <- list.files(stats_dir, pattern = sprintf("^%s\\.aparc.*\\.stats$", hemi),
+                        full.names = TRUE)
+      alt <- alt[!grepl("a2009s|DKTatlas", alt)]
+      if (length(alt) > 0) f <- alt[1]
+    }
+    if (file.exists(f)) {
+      hm <- fs_header_measures(f)
+      ta <- pick_measure(hm, "ThickAvg")
+      sa <- pick_measure(hm, "SurfArea")
+      if (is.na(ta) || is.na(sa)) {
+        rows <- fs_aparc_rows(f)
+        if (nrow(rows) > 0) {
+          sa <- sum(rows$surf_area)
+          ta <- sum(rows$thick_avg * rows$surf_area) / sa
+        }
+      }
+      if (!is.na(ta)) th <- c(th, ta)
+      if (!is.na(sa)) ar <- c(ar, sa)
+    }
+  }
+  if (length(th) == 2) res["mean_thickness"] <- mean(th)
+  if (length(ar) == 2) res["total_area"] <- sum(ar)
+  res
+}
+
+# Locate a subject's stats directory under the HCP layout variants.
+fs_find_stats_dir <- function(subject_dir, subject) {
+  cands <- c(file.path(subject_dir, "T1w", subject, "stats"),
+             file.path(subject_dir, "stats"),
+             file.path(subject_dir, "T1w", "stats"),
+             file.path(subject_dir, "T1w", subject))
+  for (cd in cands) if (dir.exists(cd) && file.exists(file.path(cd, "aseg.stats"))) return(cd)
+  NA_character_
+}
