@@ -1,35 +1,178 @@
-# Permutation-Procedure Audit — Test Harnesses
+<div align="center">
+  <a href="https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit">
+    <img src="images/logo.png" alt="Logo" width="80" height="80">
+  </a>
 
-Code for an independent audit of the permutation ANCOVA procedure (the R package **lmPerm**, function `aovp`) as used in Atilano-Barbosa & Barrios (2023), *Frontiers in Integrative Neuroscience* 17:1027382.
+<h3 align="center">Atilano-Barbosa Permutation Audit</h3>
 
-This repository currently contains **code only**: the test harnesses used to run the audit. Results, registrations, and documentation will be added at final distribution.
+  <p align="center">
+    Test harnesses for my independent audit of the permutation ANCOVA procedure used in Atilano-Barbosa &amp; Barrios (2023).
+    <br />
+    <a href="https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit"><strong>Explore the docs »</strong></a>
+    <br />
+    <br />
+    <a href="https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/issues">Report Bug</a>
+    ·
+    <a href="https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/issues">Request Feature</a>
+  </p>
+</div>
 
-## Contents
+[![Contributors][contributors-shield]][contributors-url]
+[![Forks][forks-shield]][forks-url]
+[![Stargazers][stars-shield]][stars-url]
+[![Issues][issues-shield]][issues-url]
+[![project_license][license-shield]][license-url]
+[![HCP Terms][hcp-shield]][hcp-url]
+
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
+## About The Project
+
+This is the code for my independent audit of the permutation ANCOVA procedure (the R package **lmPerm**, function `aovp`) as used in Atilano-Barbosa & Barrios (2023), *Frontiers in Integrative Neuroscience* 17:1027382.
+
+The repository currently contains **code only**: the test harnesses I used to run the audit. I will add results, registrations, and documentation at final distribution.
+
+What is in here:
 
 - `benchmark/` — ideal-null benchmark harnesses: a JavaScript reconstruction of the procedure (`ideal-null.js`) and the same test against the compiled lmPerm package (`bench-lmperm.R`).
 - `confirmatory/` — the chunked, resumable runner for the large-scale ideal-null simulation (`run-chunk.R`, driven by `run-stream2.sh`; `run-batch.R` is the earlier single-batch version; `timing-check.R` is a throughput probe).
 - `correction-audit/` — simulation scripts testing each covariate/head-size correction in the paper's model, plus the aggregation script (`aggregate.R`) that pools chunk output.
 - `data/` — the derived HCP measures table for the real-data test, under the HCP Open Access Data Use Terms (see the Data section below). Not covered by this repository's Unlicense.
 
-## Requirements
+### Built With
 
-- **R 3.6.3** with **lmPerm 2.1.0**. lmPerm is third-party software under its own licence and is not redistributed here. Download it from the CRAN archive:
+* [![R][R-shield]][R-url]
+* [![Node.js][Node.js-shield]][Node.js-url]
+* [![PowerShell][PowerShell-shield]][PowerShell-url]
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Getting Started
+
+### Prerequisites
+
+* **R 3.6.3** with **lmPerm 2.1.0**. lmPerm is third-party software under its own licence and is not redistributed here. Download it from the CRAN archive:
   - https://cran.r-project.org/src/contrib/Archive/lmPerm/lmPerm_2.1.0.tar.gz
   - SHA-256: `c3b6382932a364ed15d7ea77af6ef2eb2a60c195675f0f8d25d86ddc1d8342eb`
-- **Node.js** (only for `benchmark/ideal-null.js`).
-- The original authors' analysis code is not included; it is theirs and is available in their own repository: https://github.com/Daniel-atilano/HCP_structural_analysis
-- No HCP participant data is required by the simulation harnesses; they generate synthetic data. The real-data test uses the derived measures table under `data/` (see below). Absolute paths in the runner scripts are placeholders — set them to your own locations; paths are configurable.
+* **Node.js** (only for `benchmark/ideal-null.js`).
 
-## Data
+No HCP participant data is required by the simulation harnesses; they generate synthetic data. The real-data test uses the derived measures table under `data/` (see below). Absolute paths in the runner scripts are placeholders, so set them to your own locations; paths are configurable.
+
+The original authors' analysis code is not included. It is theirs, and it is available in their own repository: https://github.com/Daniel-atilano/HCP_structural_analysis
+
+### Installation
+
+1. Clone the repo
+   ```sh
+   git clone https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit.git
+   ```
+2. Install lmPerm 2.1.0 from the CRAN archive link above.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Usage
+
+Each arm of the audit has its own harness:
+
+- Run the ideal-null benchmark either as the JavaScript reconstruction in `benchmark/ideal-null.js` (Node.js) or against the compiled lmPerm package with `benchmark/bench-lmperm.R` (R).
+- Run the large-scale confirmatory simulation with the chunked runner in `confirmatory/` (`run-chunk.R`, driven by `run-stream2.sh`). The runner saves per chunk, so an interrupted run can resume instead of starting over.
+- Run the correction tests with the scripts in `correction-audit/`, then pool the chunk output with `correction-audit/aggregate.R`.
+
+### Data
 
 `data/s5-measures.csv` is the per-subject measures table consumed by the S5 real-data arm of the secondary test suite: one row per subject, with a subject ID column and the 8 registered measures — six ICV-normalised volumes from `aseg.stats` (total subcortical grey matter, total cortical white matter, left thalamus, left caudate, right caudate, left choroid plexus), mean cortical thickness (mean of the two hemispheres' aparc thickness means), and total surface area (sum of the two hemispheres' aparc areas).
 
-The table is derived data computed from the FreeSurfer stats files (`aseg.stats`, `lh.aparc.stats`, `rh.aparc.stats`) of the HCP Young Adult S1200 release. It is produced by the suite's own prep step, `prep-s5.R`, which writes exactly this table as its `measures.csv`; place it at the suite's `work/measures.csv` and the S5 arm runs from this repository alone. To regenerate it yourself: register at https://www.humanconnectome.org, accept the Open Access Data Use Terms, download the S1200 FreeSurfer stats (the approach used here was a stats-only sync from BALSA, restricted to `*/T1w/*/stats/*`), and run `prep-s5.R` over the stats tree.
+The table is derived data computed from the FreeSurfer stats files (`aseg.stats`, `lh.aparc.stats`, `rh.aparc.stats`) of the HCP Young Adult S1200 release. It is produced by the suite's own prep step, `prep-s5.R`, which writes exactly this table as its `measures.csv`; place it at the suite's `work/measures.csv` and the S5 arm runs from this repository alone. To regenerate it yourself: register at https://www.humanconnectome.org, accept the Open Access Data Use Terms, download the S1200 FreeSurfer stats (the approach I used was a stats-only sync from BALSA, restricted to `*/T1w/*/stats/*`), and run `prep-s5.R` over the stats tree.
 
 As of this commit, `data/` contains the governing data-use terms; the generated table is added under those same terms.
 
-Data were provided [in part] by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Licence
+## Roadmap
 
-The code in this repository is released into the public domain under [The Unlicense](LICENSE). The contents of `data/` are an exception: they are derived from WU-Minn HCP Open Access data and are redistributed under the WU-Minn HCP Open Access Data Use Terms, reproduced in [`data/HCP-DATA-USE-TERMS.md`](data/HCP-DATA-USE-TERMS.md). The Unlicense does not apply to them, and using them for research requires registering with the Human Connectome Project and accepting those terms.
+- [x] Test harnesses for the benchmark, confirmatory, and correction-audit arms
+- [ ] Results, registrations, and documentation, added at final distribution
+
+See the [open issues](https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/issues) for a full list of proposed features (and known issues).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contributing
+
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+Don't forget to give the project a star! Thanks again!
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## License
+
+The code in this repository is distributed under the Unlicense. See `LICENSE` for more information.
+
+Data and materials derived from the Human Connectome Project are NOT covered by the Unlicense. They are governed by the WU-Minn HCP Open Access Data Use Terms, included in this repository at `data/HCP-DATA-USE-TERMS.md`. Using them for research requires registering with the Human Connectome Project and accepting those terms.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contact
+
+Chris Miller - chrispm84@gmail.com
+
+Project Link: [https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit](https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Acknowledgments
+
+* Data were provided [in part] by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.
+* [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+[contributors-shield]: https://img.shields.io/github/contributors/ClinicalSuppression/atilano-barbosa-permutation-audit.svg?style=for-the-badge
+[contributors-url]: https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/ClinicalSuppression/atilano-barbosa-permutation-audit.svg?style=for-the-badge
+[forks-url]: https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/network/members
+[stars-shield]: https://img.shields.io/github/stars/ClinicalSuppression/atilano-barbosa-permutation-audit.svg?style=for-the-badge
+[stars-url]: https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/stargazers
+[issues-shield]: https://img.shields.io/github/issues/ClinicalSuppression/atilano-barbosa-permutation-audit.svg?style=for-the-badge
+[issues-url]: https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/issues
+[license-shield]: https://img.shields.io/github/license/ClinicalSuppression/atilano-barbosa-permutation-audit.svg?style=for-the-badge
+[license-url]: https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/blob/main/LICENSE
+[hcp-shield]: https://img.shields.io/badge/HCP%20Terms-Data%20Use%20Terms-blue?style=for-the-badge
+[hcp-url]: https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/blob/main/data/HCP-DATA-USE-TERMS.md
+[R-shield]: https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white
+[R-url]: https://www.r-project.org/
+[Node.js-shield]: https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white
+[Node.js-url]: https://nodejs.org/
+[PowerShell-shield]: https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white
+[PowerShell-url]: https://learn.microsoft.com/powershell/
