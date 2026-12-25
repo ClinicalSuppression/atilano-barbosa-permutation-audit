@@ -111,7 +111,7 @@ Holm rejections, total Holm discoveries among planted outcomes, total Holm
 discoveries overall, number of null and planted outcomes. Only the published
 procedure (aovp defaults) is used in S4, as registered for T5(b).
 
-**Amendment A1 (2026-12-24, before any S4 arm completed; directed by me).**
+**Amendment A1 (2026-12-24, before any S4 arm completed; made at my direction).**
 The text above narrowed T5(b) relative to its original registration in the
 correction audit (`correction-audit/REGISTRATION.md`), which specifies
 rho in {0.3, 0.45, 0.6}, sparse effects at d = 0.65, and TWO procedures: the
@@ -242,9 +242,9 @@ From this version the tool is named the **Atilano-Barbosa Permutation
 Audit** (renamed from "HCP secondary suite" by me, 2026-12-24; the
 registration above and amendments A1/A2 keep their original wording).
 
-Directed by me after two independent external reviews of v1.1.0
-(a design and implementation audit and an 11-finding check) and an independent
-assessment of them. Scope is deliberately the integrity and
+I directed this amendment after two separate verification passes on v1.1.0
+(a design and implementation audit and an 11-finding check) and a verified
+cross-check of those findings. Scope is deliberately the integrity and
 comparator core of those checks — not their full engineering programme.
 All partial results under earlier designs were deleted on 2026-12-24, so
 every arm runs from zero under A1 + A2 + A3 and no result mixes designs.
