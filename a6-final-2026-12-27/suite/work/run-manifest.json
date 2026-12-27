@@ -1,0 +1,158 @@
+{
+  "run_id": "a2880c9fdb454851af783069f4682fca",
+  "created_utc": "2026-12-25T11:03:16.1374716Z",
+  "identity": {
+    "suite_version": "1.4.1",
+    "amendment": "A6",
+    "files": [
+      {
+        "path": "Aggregate.ps1",
+        "sha256": "3c499eea06b7a6c47db9dc9b66ca064b85617ad41c135837363e37aa1ba9eec1"
+      },
+      {
+        "path": "Checkpoint.ps1",
+        "sha256": "ac1f681936317f97a3583480803562713944cdc6350bd91253daba974a754d67"
+      },
+      {
+        "path": "checkpoint.py",
+        "sha256": "e35a0c910b4b457787775de6a8e18b98cf3a34f8ba6eae831722f0f3591f6570"
+      },
+      {
+        "path": "Pilot.ps1",
+        "sha256": "e252232082f83f9137e04dfa031cdbc81d532dfa913ffc465e061cf84bca5119"
+      },
+      {
+        "path": "R/aggregate.R",
+        "sha256": "6a64b09f9996975e896745514750630059a34b111092ee19d6ef2d2ca0dc4768"
+      },
+      {
+        "path": "R/bench-smoke.R",
+        "sha256": "fc24698746b62b5eec5827e893ce73b4d242efc4adb8dff9113ea3cb34db89d6"
+      },
+      {
+        "path": "R/checkpoint-preflight.R",
+        "sha256": "8a0e632a9ae5c53844090498cb680ceea8ff46fd2092570f3cea307ab7246d49"
+      },
+      {
+        "path": "R/chunk-lib.R",
+        "sha256": "338bd0d3715400d066bbb0fb61c75e30a03efa1e7f2199c4a4d8597d19079ffc"
+      },
+      {
+        "path": "R/common.R",
+        "sha256": "0a09c3a16e5e40966dc6882b4bc45abe4d7c4fcef9c185f6627027c153a14e37"
+      },
+      {
+        "path": "R/parse-fs.R",
+        "sha256": "fe1a0c8908838ed51e1bcd5155c5baeb576c2e190745f38aebac5a3ba7479f8f"
+      },
+      {
+        "path": "R/pilot.R",
+        "sha256": "ec01a25b81a0ba6c8d7d9abb76229dc48505e53b11a6ff722c44ad2f19a42851"
+      },
+      {
+        "path": "R/preflight.R",
+        "sha256": "94b1ee5faec6e944a2a8305b616d22c2297d0380a2fdf4388c26c3f36e367af7"
+      },
+      {
+        "path": "R/prep-s5.R",
+        "sha256": "218b6fbee93fc89e0527c612afc2733ee1923d42fc57196bd3ae9e090490e6a5"
+      },
+      {
+        "path": "R/provenance.R",
+        "sha256": "fac27706afb42dc6be5cd7fad96096776cc38ff28f3c43f11b0c3e61c03f66cc"
+      },
+      {
+        "path": "R/validate.R",
+        "sha256": "a86109f748c3c1aa9943566a43d8806f243d3c890fe5b3fc399f4c124518647d"
+      },
+      {
+        "path": "R/worker.R",
+        "sha256": "aa5667d34dafd4911db87680c6dae4ef301d54160cd5370884ada279086b06af"
+      },
+      {
+        "path": "README.md",
+        "sha256": "b21fb0ab3a4dedadfed5debfe5873c56a774b2c0a022f1b85e0626617351b3d4"
+      },
+      {
+        "path": "reference/bench-1000-counts.txt",
+        "sha256": "493cb0dc67ca75afaff1921ea7d28eb824ff431a75156a9f43e03c0218a9e5ec"
+      },
+      {
+        "path": "REGISTRATION.md",
+        "sha256": "23f1a47907fee2460b40310e5026741ef370d2023081ad6e9d30bb6f8463d566"
+      },
+      {
+        "path": "run-suite.bat",
+        "sha256": "b28af4cbd536dda6963ef56391ba87e502e54aac118c45f95cae7d13fae3b9db"
+      },
+      {
+        "path": "Run-Suite.ps1",
+        "sha256": "2be71728da9a516100a9f77874673f333abed2b29a23d068372b07a0a9607539"
+      },
+      {
+        "path": "run-suite.sh",
+        "sha256": "827e20d94a0fd14e896bc151e0ac5f349e645d1333825c307cace350914600d3"
+      },
+      {
+        "path": "RunIdentity.psm1",
+        "sha256": "7d30351ae21782ce2ba8c1d9e286b42360cb5c8b0acaf8c58524126c4b67a4ca"
+      },
+      {
+        "path": "scenarios.json",
+        "sha256": "b74b5d52964d304e197a8cf4bd170dc5a01813cef592ade91efa4e3e9b2ea6dd"
+      },
+      {
+        "path": "setup.bat",
+        "sha256": "ff397f19456ec0fddf1b9b59cf58a8112aa93fb193e7038e8444a2b22e00a997"
+      },
+      {
+        "path": "Setup.ps1",
+        "sha256": "0317f899e615a775735a66d6e21a6b4bc5c940e42350d82ac3254636a127f88d"
+      },
+      {
+        "path": "setup.sh",
+        "sha256": "551aa32dc2fab4ab8f4d530428a61e6d4a8c60f2adff51930f783aff351584b6"
+      },
+      {
+        "path": "Show-Progress.ps1",
+        "sha256": "5c3d4038f311707e1858f02931d9e6eaf321291a3c20a9718c0b0679208bf811"
+      },
+      {
+        "path": "SuiteCommon.psm1",
+        "sha256": "4a73a70197ddf6a6b39955e4df7e9f739c8d89dbfb6cbbc73f29af0409ab4a2d"
+      },
+      {
+        "path": "Verify-Run.ps1",
+        "sha256": "29bc8c72d8d87ffbe790917438d0f285b6c7237dfa651de1cf98b46f31059672"
+      },
+      {
+        "path": "Verify-Worker.ps1",
+        "sha256": "e6daa5d7a33c3c85e91399374e76d1bb4291da2a34c30259a71c781396433153"
+      },
+      {
+        "path": "VERSION",
+        "sha256": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d"
+      }
+    ],
+    "plan_sha256": "5dc08468b61f480e8ad12788143bd20e7fd09e9d23e25289c345389a07bb9d61",
+    "s5_mode": "required",
+    "s5_reps": 1000000,
+    "s5_input_sha256": "a8082678985f8d825705e77e9cd6f97ab4db1e09639735258d7e761568accc1a",
+    "s5_pool_counts": {
+      "subcort_gm_icv": 1113,
+      "cort_wm_icv": 1113,
+      "thalamus_l_icv": 1113,
+      "caudate_l_icv": 1113,
+      "caudate_r_icv": 1113,
+      "choroid_l_icv": 1113,
+      "mean_thickness": 1113,
+      "total_area": 1113
+    },
+    "s5_skip_sha256": "",
+    "setup_sha256": "9b17ab41dacb83cc3ec27d6c325cc90a4eb1846a756eb5d1c1be7b90e3ae47d6",
+    "rscript_sha256": "3fa1bf2b3e0e32c686e49947c037b585c14d37116a1e5d58fc9abcddcaf21127",
+    "rengine_sha256": "b9de3b21ebf307cc4ffdddd062a21fda0d337f649ef476f2d206c1891a0dba5a",
+    "lmperm_dll_sha256": "61a8f44253ba27c306145ae9431132a157b77ca0113eba5c35209639f81acbe4",
+    "rngkind": "Mersenne-Twister/Inversion/Rejection"
+  }
+}

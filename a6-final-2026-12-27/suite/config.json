@@ -1,0 +1,9 @@
+{
+  "HcpPath": "<RUN_ROOT>/normalized",
+  "InstallRoot": "<RUN_ROOT>/toolchain",
+  "RefreshSeconds": 15,
+  "RscriptPath": "<RUN_ROOT>/toolchain/r363/bin/Rscript",
+  "S5Mode": "required",
+  "S5Replicates": 1000000,
+  "Workers": 6
+}

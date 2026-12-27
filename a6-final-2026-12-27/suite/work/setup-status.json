@@ -1,0 +1,190 @@
+{
+  "PsVersion": "7.4.6",
+  "Platform": "Linux",
+  "RVersion": "3.6.3",
+  "RscriptPath": "<RUN_ROOT>/toolchain/r363/bin/Rscript",
+  "RLibPath": "<RUN_ROOT>/toolchain/R-library",
+  "RtoolsDir": "",
+  "LmPermVersion": "2.1.0",
+  "SuiteVersion": "1.4.1",
+  "RngKind": "Mersenne-Twister/Inversion/Rejection",
+  "LmPermDllPath": "<RUN_ROOT>/toolchain/R-library/lmPerm/libs/lmPerm.so",
+  "LmPermDllSha256": "61a8f44253ba27c306145ae9431132a157b77ca0113eba5c35209639f81acbe4",
+  "LmPermFiles": [
+    {
+      "path": "data/Alfalfa.rda",
+      "sha256": "c0065729b6a37c855f65241472f96021456bc02aaffc6dced13523297aa51028"
+    },
+    {
+      "path": "data/CC164.rda",
+      "sha256": "4ebc412a94d87076cc08845b760a53858601948b5d329241f311f40d5818b5fe"
+    },
+    {
+      "path": "data/composite.rda",
+      "sha256": "7533bb1787bd9f4613d2d414f00aa62d5de10963c53b611d42e346229e4ea829"
+    },
+    {
+      "path": "data/Federer276.rda",
+      "sha256": "7efbc8b6794bbaa75d765b2bebef84bd708831d2960b7a5460503a494a0cab7e"
+    },
+    {
+      "path": "data/Federer276Numeric.rda",
+      "sha256": "84753de48be11b70f3120ba3d09d4f04d556d98a50615be8353bad20918d23f2"
+    },
+    {
+      "path": "data/ghoctane.rda",
+      "sha256": "33c2160170bd771bb940e5d700e125b03d97c464e1df876e8d70cc3a849d47d5"
+    },
+    {
+      "path": "data/Hald17.4.rda",
+      "sha256": "1eb28503dbbbd000a44aa675f38b5e3cd58c29d152197679647c0567ea5ad466"
+    },
+    {
+      "path": "data/manly126.rda",
+      "sha256": "7ab394bc6ff88890a2912197f384d9ca4d18c2e04b450885e218215820a39a61"
+    },
+    {
+      "path": "data/manly136.rda",
+      "sha256": "e011b34be369b1e06f27e0d1352fde3b1a1df23c89533fc850004a111b122893"
+    },
+    {
+      "path": "data/NPK.rda",
+      "sha256": "b7a0a186357bff2bd63709da9e037bd4e955bd4d5e79d60cfadb25664c75d74b"
+    },
+    {
+      "path": "data/Plasma.rda",
+      "sha256": "45a5d333f314893984ce22db92c130cb55dfcf4a8d8ea697713cf78961bf7727"
+    },
+    {
+      "path": "data/Quinlan.rda",
+      "sha256": "acb38b7a1c78caf7e4fc256867f049dad7d2cef6b0f16d4a634360148892ecff"
+    },
+    {
+      "path": "data/ratGenotype.rda",
+      "sha256": "48e2b95f547eb10177700e65177cd7d51a10ccb1898f20b8568ec5c83e3adefc"
+    },
+    {
+      "path": "data/simDesign.rda",
+      "sha256": "af9766f08df78f67b28455dec9f983f790e13a505a0afc74220f80f7d5935d0c"
+    },
+    {
+      "path": "data/simDesignPartNumeric.rda",
+      "sha256": "2575a3791208e4e496087bb60638fa30d89fc8182f65dedc417b3ddda9a97b5b"
+    },
+    {
+      "path": "data/wool.rda",
+      "sha256": "7b9f2b056e0c97ffb5e02322a5add81ba080aaa1d2c13af5d3d0b7b045b73d8b"
+    },
+    {
+      "path": "DESCRIPTION",
+      "sha256": "ea3fbe8221c49ca89478a453a106d718fc62a855c633d36b5e7fef15fc03592f"
+    },
+    {
+      "path": "doc/index.html",
+      "sha256": "694b0d25e8eb6cb210a690a106eed7f2482a85323c0a4690efbbf8fe41a878ac"
+    },
+    {
+      "path": "doc/lmPerm.pdf",
+      "sha256": "dbbee326cef0b73638b09b132b5d871ebcc7022a8180638d9c456f6df087b627"
+    },
+    {
+      "path": "doc/lmPerm.R",
+      "sha256": "356060da8413f0f41ce039c6e605415400b7f0bb53dbcfdafe658d46db8f314d"
+    },
+    {
+      "path": "doc/lmPerm.Rnw",
+      "sha256": "11b7a9ca080ad8e55026dd9ea3d9111d8a9cf4e57051ca73f520ea5c8c724ad1"
+    },
+    {
+      "path": "help/aliases.rds",
+      "sha256": "1de41c46f4502810159cd2d1cf1f3a7ab1db2b656733a1eebf888faf2a8ca2a6"
+    },
+    {
+      "path": "help/AnIndex",
+      "sha256": "60abd2e12041b76cb54070089be9c8b869cc4387fb627f59ec7241fe7a868d08"
+    },
+    {
+      "path": "help/lmPerm.rdb",
+      "sha256": "11f8a7a2b9632de66b14a410b0987c64502bee8b7bfe3de4755f0f73fa836649"
+    },
+    {
+      "path": "help/lmPerm.rdx",
+      "sha256": "23346881f98bea7239688cf53d611d4b6bcc87ab3036bbd2dc133f853de63be7"
+    },
+    {
+      "path": "help/paths.rds",
+      "sha256": "ad657e2204adec43cb38c37f5b232d6d3df56bbd49cc5da157e777b5e88ad5ae"
+    },
+    {
+      "path": "html/00Index.html",
+      "sha256": "eca0290008cd0b87f630d746ecae231fff8c9f0c4735e08928c1a7ab7b8e375d"
+    },
+    {
+      "path": "html/R.css",
+      "sha256": "0f4849ab1757247808d54da2c371e992364371c942ad7d629dae8d62327ed068"
+    },
+    {
+      "path": "INDEX",
+      "sha256": "3848946d49cb55d91ec1c6c347a3dff4076c79c10c3a6f9b0d433610b6d7f403"
+    },
+    {
+      "path": "libs/lmPerm.so",
+      "sha256": "61a8f44253ba27c306145ae9431132a157b77ca0113eba5c35209639f81acbe4"
+    },
+    {
+      "path": "Meta/data.rds",
+      "sha256": "a8237979b04bf701e89c8eff3f7755408359a2671499e25c02775b7a83702c68"
+    },
+    {
+      "path": "Meta/features.rds",
+      "sha256": "87c7b4e0fade02de84f817353ea7774cef71c4cfc1c1a132820b565617c738db"
+    },
+    {
+      "path": "Meta/hsearch.rds",
+      "sha256": "edfb04ac466125773dde308e9f4a0fd6c24e5166c656a99eae7dc8132a20cc9b"
+    },
+    {
+      "path": "Meta/links.rds",
+      "sha256": "1e67477f1b18501d978109d44ae2b3cafa547d3e088372fe57c2fe0d91e1d27c"
+    },
+    {
+      "path": "Meta/nsInfo.rds",
+      "sha256": "134ebf96eb276fe1afb5988637270fecd197711fc328d4ffa81113f8b915b779"
+    },
+    {
+      "path": "Meta/package.rds",
+      "sha256": "59da734ce7132a9775e23b6c611304085d1c97cf759794ed4350c31b12a3b12d"
+    },
+    {
+      "path": "Meta/Rd.rds",
+      "sha256": "10be7855c3821058443f7f35a5a80405a91d3ad131f35971c467faf1ff8107cd"
+    },
+    {
+      "path": "Meta/vignette.rds",
+      "sha256": "96c75820ef614cf2be2e40ea6a8ab6e640cba4baa8ea8b74c46345e92ca1db75"
+    },
+    {
+      "path": "NAMESPACE",
+      "sha256": "fc0ae4a1d7425d54b8f69fa484231b5a106f599ea1ecadb2db58ca21ac241482"
+    },
+    {
+      "path": "R/lmPerm",
+      "sha256": "2fb8b16be23c820daf2e51b7ddfef61ca4978e561b1d228d546d1b356041f79e"
+    },
+    {
+      "path": "R/lmPerm.rdb",
+      "sha256": "7c51f207d5bfa6bb8467ce1d891fc7069d05b45c2d48e08273aefa734148145a"
+    },
+    {
+      "path": "R/lmPerm.rdx",
+      "sha256": "7a7f1e0010e7c262ed479b473d5ea28ea3f3fd944995c9121f055349f09e6481"
+    }
+  ],
+  "RscriptSha256": "3fa1bf2b3e0e32c686e49947c037b585c14d37116a1e5d58fc9abcddcaf21127",
+  "REnginePath": "<RUN_ROOT>/toolchain/r363/lib/R/lib/libR.so",
+  "REngineSha256": "b9de3b21ebf307cc4ffdddd062a21fda0d337f649ef476f2d206c1891a0dba5a",
+  "SmokeScriptSha256": "fc24698746b62b5eec5827e893ce73b4d242efc4adb8dff9113ea3cb34db89d6",
+  "SmokeTest": "pass",
+  "SmokeCounts": "114,11,11,11,9",
+  "CompletedUtc": "2026-12-25T11:02:31.3802131Z"
+}

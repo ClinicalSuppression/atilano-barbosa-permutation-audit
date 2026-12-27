@@ -53,7 +53,7 @@
 
 This is the code for my independent audit of the permutation ANCOVA procedure (the R package **lmPerm**, function `aovp`) as used in Atilano-Barbosa & Barrios (2023), *Frontiers in Integrative Neuroscience* 17:1027382.
 
-The repository currently contains **code only**: the test harnesses I used to run the audit. I will add results, registrations, and documentation at final distribution.
+The completed A6 audit release is now available: **[read the critique](a6-final-2026-12-27/CRITIQUE.md)**, [read the final report](a6-final-2026-12-27/REPORT.md), or [download the reproducibility evidence](a6-final-2026-12-27/a6-evidence-public.zip). The [release index](a6-final-2026-12-27/README.md) links the source, independent checks and limitations. The paper is a public working paper, not a journal-reviewed publication.
 
 What is in here:
 
@@ -114,7 +114,7 @@ As of this commit, `data/` contains the governing data-use terms; the generated 
 ## Roadmap
 
 - [x] Test harnesses for the benchmark, confirmatory, and correction-audit arms
-- [ ] Results, registrations, and documentation, added at final distribution
+- [x] A6 results, versioned design, and working critique published
 
 See the [open issues](https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit/issues) for a full list of proposed features (and known issues).
 
