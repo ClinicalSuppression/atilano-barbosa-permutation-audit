@@ -4844,6 +4844,18 @@
     "a6-final-2026-12-27/suite/SuiteCommon.psm1": {
       "original_sha256": "4a73a70197ddf6a6b39955e4df7e9f739c8d89dbfb6cbbc73f29af0409ab4a2d",
       "public_sha256": "b04d29554a5c063916508406fca3a372d4a64d83321cd36cbd61b8ea0e79667a"
+    },
+    "a6-final-2026-12-27/suite/tests/test-a3.R": {
+      "previous_public_sha256": "d1c3187f74a147d7132664354dccc23422aea7f9b919e67937bd65ebd3e21d25",
+      "public_sha256": "598f0482aa133aed1322858791c9a657a44ada3a76fb5c0f4f1e9b9ec0bd6ebb"
+    },
+    "a6-final-2026-12-27/suite/tests/test-fs-parser.R": {
+      "previous_public_sha256": "8c2b277fa9ba78aa98086b6b65208c5d81bf0c32efa196653526caefdb0363ba",
+      "public_sha256": "986ae3fcc7cdfba00dbd54e3d708903c69e4a90704d54c6b42fafbb2e34d326d"
+    },
+    "a6-final-2026-12-27/suite/tests/test-powershell.ps1": {
+      "previous_public_sha256": "b7f3c7e3813eea401f37389dfed7cfd4e76e6631f05ae2692fce873723ca9bd0",
+      "public_sha256": "b9f05e44bc3ee3affe5d2172d690346492656f9b34a193e3b043eb261d2df958"
     }
   }
 }

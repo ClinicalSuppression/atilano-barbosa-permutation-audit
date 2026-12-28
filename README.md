@@ -1,3 +1,4 @@
+<a id="readme-top"></a>
 <div align="center">
   <a href="https://github.com/ClinicalSuppression/atilano-barbosa-permutation-audit">
     <img src="images/logo.png" alt="Logo" width="80" height="80">
@@ -53,14 +54,16 @@
 
 This is the code for my independent audit of the permutation ANCOVA procedure (the R package **lmPerm**, function `aovp`) as used in Atilano-Barbosa & Barrios (2023), *Frontiers in Integrative Neuroscience* 17:1027382.
 
-The completed A6 audit release is now available: **[read the critique](a6-final-2026-12-27/CRITIQUE.md)**, [read the final report](a6-final-2026-12-27/REPORT.md), or [download the reproducibility evidence](a6-final-2026-12-27/a6-evidence-public.zip). The [release index](a6-final-2026-12-27/README.md) links the source, independent checks and limitations. The paper is a public working paper, not a journal-reviewed publication.
+The completed A6 audit release is now available: **[read the critique](a6-final-2026-12-27/CRITIQUE.md)**, [read the final report](a6-final-2026-12-27/REPORT.md), or [download the reproducibility evidence](a6-final-2026-12-27/a6-evidence-public.zip). The [release index](a6-final-2026-12-27/README.md) links the source, independent checks and limitations. Start with the [reproducibility guide](REPRODUCIBILITY.md) to verify the evidence and reproduce the S5 input. The paper is a public working paper, not a journal-reviewed publication.
 
 What is in here:
 
 - `benchmark/` — ideal-null benchmark harnesses: a JavaScript reconstruction of the procedure (`ideal-null.js`) and the same test against the compiled lmPerm package (`bench-lmperm.R`).
 - `confirmatory/` — the chunked, resumable runner for the large-scale ideal-null simulation (`run-chunk.R`, driven by `run-stream2.sh`; `run-batch.R` is the earlier single-batch version; `timing-check.R` is a throughput probe).
 - `correction-audit/` — simulation scripts testing each covariate/head-size correction in the paper's model, plus the aggregation script (`aggregate.R`) that pools chunk output.
-- `data/` — the derived HCP measures table for the real-data test, under the HCP Open Access Data Use Terms (see the Data section below). Not covered by this repository's Unlicense.
+- `a6-final-2026-12-27/suite/`: the final A6 source (version 1.4.1), registered design, run manifest and original regression tests.
+- `atilano-barbosa-permutation-audit/`: the older A3 source (version 1.2.0), retained for history; use the A6 release for the final results.
+- [`data/`](data/README.md): exact S5 derived input, governed by the HCP Open Access Data Use Terms, not the repository Unlicense.
 
 ### Built With
 
@@ -79,7 +82,7 @@ What is in here:
   - SHA-256: `c3b6382932a364ed15d7ea77af6ef2eb2a60c195675f0f8d25d86ddc1d8342eb`
 * **Node.js** (only for `benchmark/ideal-null.js`).
 
-No HCP participant data is required by the simulation harnesses; they generate synthetic data. The real-data test uses the derived measures table under `data/` (see below). Absolute paths in the runner scripts are placeholders, so set them to your own locations; paths are configurable.
+No HCP participant data is required by the simulation harnesses; they generate synthetic data. The real-data test uses the published derived measures table under `data/` (see below). Absolute paths in the runner scripts are placeholders, so set them to your own locations; paths are configurable.
 
 The original authors' analysis code is not included. It is theirs, and it is available in their own repository: https://github.com/Daniel-atilano/HCP_structural_analysis
 
@@ -105,9 +108,13 @@ Each arm of the audit has its own harness:
 
 `data/s5-measures.csv` is the per-subject measures table consumed by the S5 real-data arm of the secondary test suite: one row per subject, with a subject ID column and the 8 registered measures — six ICV-normalised volumes from `aseg.stats` (total subcortical grey matter, total cortical white matter, left thalamus, left caudate, right caudate, left choroid plexus), mean cortical thickness (mean of the two hemispheres' aparc thickness means), and total surface area (sum of the two hemispheres' aparc areas).
 
-The table is derived data computed from the FreeSurfer stats files (`aseg.stats`, `lh.aparc.stats`, `rh.aparc.stats`) of the HCP Young Adult S1200 release. It is produced by the suite's own prep step, `prep-s5.R`, which writes exactly this table as its `measures.csv`; place it at the suite's `work/measures.csv` and the S5 arm runs from this repository alone. To regenerate it yourself: register at https://www.humanconnectome.org, accept the Open Access Data Use Terms, download the S1200 FreeSurfer stats (the approach I used was a stats-only sync from BALSA, restricted to `*/T1w/*/stats/*`), and run `prep-s5.R` over the stats tree.
+The table was computed from the three canonical FreeSurfer stats files for each of 1,113 HCP Young Adult S1200 subjects. On 28 December 2026 I recovered the exact input by rerunning the frozen A6 preparation script with the original normalization step. All eight pools contain 1,113 measurements, and the SHA-256 of the published CSV matches the completed run manifest byte for byte. An independent source check agreed with all 8,904 measurement values and units.
 
-As of this commit, `data/` contains the governing data-use terms; the generated table is added under those same terms.
+- [Download the derived table](data/s5-measures.csv)
+- [Data dictionary, provenance and checksum](data/README.md)
+- [HCP Open Access Data Use Terms](data/HCP-DATA-USE-TERMS.md)
+
+The aggregate-only evidence ZIP remains unchanged. The raw HCP archive and restricted demographic or family data are not included. The final A6 launcher intentionally regenerates its private cache from canonical stats for a fresh production run; the published table is sufficient for direct S5 chunk replay with the frozen R functions. See the [reproducibility guide](REPRODUCIBILITY.md) for both paths and the outstanding limitations.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
