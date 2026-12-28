@@ -1,6 +1,6 @@
 # Reproducing the audit
 
-The final evidence is the A6 release (suite 1.4.1), not the earlier A3 directory (suite 1.2.0). The original run used R 3.6.3, lmPerm 2.1.0 and PowerShell 7.4.6 on Linux. The software versions and input hashes are recorded in the [run manifest](a6-final-2026-12-27/suite/work/run-manifest.json). The original source and results are frozen. The historical versioned design retains candidate status and approval language as it was at execution; publication of the evidence is not proof of prospective registration.
+The final evidence is the A6 release (suite 1.4.1), not the earlier A3 directory (suite 1.2.0). The original run used R 3.6.3, lmPerm 2.1.0 and PowerShell 7.4.6 on Linux. The software versions and input hashes are recorded in the [run manifest](a6-final-2026-12-27/suite/work/run-manifest.json). The original source and results are preserved. Public Git history was rewritten on 28 December 2026 to normalize writing and remove nonessential wording. Prior commit identifiers are superseded; the original run manifest, private checkpoint and private repository backup remain unchanged. The public source copy contains seven text-only redactions; their original and public hashes are listed in the public evidence manifest. The historical versioned design retains candidate status and approval language as it was at execution; publication of the evidence is not proof of prospective registration.
 
 ## Verify the evidence without rerunning the simulation
 
@@ -31,7 +31,7 @@ The final evidence is the A6 release (suite 1.4.1), not the earlier A3 directory
 
    The first validates every chunk and pools the 56 groups, writing its CSV beside the extracted directory. The second reruns a full 10,000-position registered S2 chunk and compares the identity/tally fields. The replay is compute-intensive. Neither reruns all arms. Reference outputs are linked in the [release index](a6-final-2026-12-27/README.md).
 
-The ZIP is not a restart checkpoint: two configuration records were redacted for public release, while the historical checkpoint manifest inside the ZIP preserves its original member hashes. Do not replace those hashes to make the public file appear restorable.
+The ZIP is not a restart checkpoint: nine records were redacted for public release, while the historical checkpoint manifest inside the ZIP preserves the original member hashes. The public manifest distinguishes the two path redactions and the seven text-only wording redactions. Do not replace those hashes to make the public file appear restorable.
 
 ## S5 data and exact extraction
 
@@ -68,6 +68,6 @@ For a new full production run, use a **fresh private copy** of the frozen A6 cod
 
 ## Tests and limitations
 
-The 21 regression/fixture files in the [A6 suite tests](a6-final-2026-12-27/suite/tests/) were recovered from the original 1.4.1 review candidate. All 32 manifest-listed production source hashes in that candidate match the completed run; the tests were excluded from its aggregate checkpoint and are published separately with their [checksums](a6-final-2026-12-27/suite/TEST-SHA256SUMS.txt). Some tests require the pinned R/lmPerm environment, PowerShell, Python or a Linux fixture environment. Run them only in a disposable synthetic test directory. The original evidence and frozen source have not been overwritten.
+The 21 regression/fixture files in the [A6 suite tests](a6-final-2026-12-27/suite/tests/) were recovered from the original 1.4.1 review candidate. All 32 manifest-listed source hashes matched the completed run before public-release redactions. Seven source/documentation files now have separate original and public hashes, and three test files have label-only changes (including a fixture variable rename). Tests were excluded from the aggregate checkpoint and are published separately with their current [checksums](a6-final-2026-12-27/suite/TEST-SHA256SUMS.txt). Some tests require the pinned R/lmPerm environment, PowerShell, Python or a Linux fixture environment. Run them only in a disposable synthetic test directory. The original checkpoint and source remain preserved separately; the public copies are labeled distinctly.
 
 The older primary million-run's complete seed/tally ledger was not recovered. Its summary is labeled as reported rather than independently verified. The final A6 results have distinct evidence; the audit does not recreate the original article's restricted data or actual group associations. The complete prospective approval chronology also remains undocumented. See the [critique](a6-final-2026-12-27/CRITIQUE.md) and [report](a6-final-2026-12-27/REPORT.md) for these limitations.
